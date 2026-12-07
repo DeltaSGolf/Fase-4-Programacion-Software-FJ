@@ -1,0 +1,231 @@
+2026-12-07 01:00:14,087 | INFO | Inicio de sesión de demostración
+2026-12-07 01:00:14,194 | INFO | Cliente válido | operación exitosa
+2026-12-07 01:00:14,194 | INFO | Cliente válido | fin de operación
+2026-12-07 01:00:14,194 | ERROR | Correo inválido | Correo inválido
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 5, in <lambda>
+    ("Correo inválido", lambda: s.registrar_cliente("10002", "Luis Demo", "sin-arroba"), DatoInvalido),
+                                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 59, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+                                          ~~~~~~~^^^^^^^
+  File "/tmp/ipykernel_4178/3056548820.py", line 20, in __init__
+    raise DatoInvalido("Correo inválido")
+DatoInvalido: Correo inválido
+2026-12-07 01:00:14,196 | INFO | Correo inválido | fin de operación
+2026-12-07 01:00:14,196 | ERROR | Cliente duplicado | ID duplicado: 10001
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 6, in <lambda>
+    ("Cliente duplicado", lambda: s.registrar_cliente("10001", "Ana Demo", "ana@example.com"), Duplicado),
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 59, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 49, in _agregar
+    raise Duplicado(f"ID duplicado: {entidad.id}")
+Duplicado: ID duplicado: 10001
+2026-12-07 01:00:14,197 | INFO | Cliente duplicado | fin de operación
+2026-12-07 01:00:14,197 | INFO | Sala válida | operación exitosa
+2026-12-07 01:00:14,197 | INFO | Sala válida | fin de operación
+2026-12-07 01:00:14,197 | INFO | Equipo válido | operación exitosa
+2026-12-07 01:00:14,197 | INFO | Equipo válido | fin de operación
+2026-12-07 01:00:14,197 | INFO | Asesoría válida | operación exitosa
+2026-12-07 01:00:14,197 | INFO | Asesoría válida | fin de operación
+2026-12-07 01:00:14,198 | ERROR | Tarifa negativa | Tarifa: fuera de rango
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 10, in <lambda>
+    ("Tarifa negativa", lambda: s.registrar_servicio(AlquilerEquipo, "E2", "PC", -10), DatoInvalido),
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 63, in registrar_servicio
+    return self._agregar(self.__servicios, clase(*args))
+                                           ~~~~~^^^^^^^
+  File "/tmp/ipykernel_4178/3085204799.py", line 5, in __init__
+    self.__tarifa = numero(tarifa, "Tarifa", 1)
+                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/1161352595.py", line 57, in numero
+    raise DatoInvalido(f"{campo}: fuera de rango")
+DatoInvalido: Tarifa: fuera de rango
+2026-12-07 01:00:14,199 | INFO | Tarifa negativa | fin de operación
+2026-12-07 01:00:14,199 | ERROR | Capacidad excedida | Asistentes: fuera de rango
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 11, in <lambda>
+    ("Capacidad excedida", lambda: s.crear_reserva("R0", "10001", "S1", 2, asistentes=11), DatoInvalido),
+                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 73, in crear_reserva
+    reserva = Reserva(identificador, cliente, servicio, duracion, **parametros)
+  File "/tmp/ipykernel_4178/4224175104.py", line 10, in __init__
+    self.__costo = servicio.calcular_costo(self.__duracion, **parametros)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/3085204799.py", line 60, in calcular_costo
+    horas = self.validar_parametros(duracion, **parametros)
+  File "/tmp/ipykernel_4178/3085204799.py", line 55, in validar_parametros
+    asistentes = numero(asistentes, "Asistentes", 1, self.__capacidad)
+  File "/tmp/ipykernel_4178/1161352595.py", line 57, in numero
+    raise DatoInvalido(f"{campo}: fuera de rango")
+DatoInvalido: Asistentes: fuera de rango
+2026-12-07 01:00:14,200 | INFO | Capacidad excedida | fin de operación
+2026-12-07 01:00:14,200 | ERROR | Parámetro faltante | Asistentes: número inválido
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/1161352595.py", line 53, in numero
+    dato = Decimal(str(valor))
+decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 12, in <lambda>
+    ("Parámetro faltante", lambda: s.crear_reserva("R0", "10001", "S1", 2), DatoInvalido),
+                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 73, in crear_reserva
+    reserva = Reserva(identificador, cliente, servicio, duracion, **parametros)
+  File "/tmp/ipykernel_4178/4224175104.py", line 10, in __init__
+    self.__costo = servicio.calcular_costo(self.__duracion, **parametros)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/3085204799.py", line 60, in calcular_costo
+    horas = self.validar_parametros(duracion, **parametros)
+  File "/tmp/ipykernel_4178/3085204799.py", line 55, in validar_parametros
+    asistentes = numero(asistentes, "Asistentes", 1, self.__capacidad)
+  File "/tmp/ipykernel_4178/1161352595.py", line 55, in numero
+    raise DatoInvalido(f"{campo}: número inválido") from exc
+DatoInvalido: Asistentes: número inválido
+2026-12-07 01:00:14,202 | INFO | Parámetro faltante | fin de operación
+2026-12-07 01:00:14,202 | ERROR | Duración inválida | Horas: número inválido
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/1161352595.py", line 53, in numero
+    dato = Decimal(str(valor))
+decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 13, in <lambda>
+    ("Duración inválida", lambda: s.crear_reserva("R0", "10001", "S1", "abc", asistentes=2), DatoInvalido),
+                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 73, in crear_reserva
+    reserva = Reserva(identificador, cliente, servicio, duracion, **parametros)
+  File "/tmp/ipykernel_4178/4224175104.py", line 8, in __init__
+    self.__duracion = numero(duracion, "Horas", "0.01", 24)
+                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/1161352595.py", line 55, in numero
+    raise DatoInvalido(f"{campo}: número inválido") from exc
+DatoInvalido: Horas: número inválido
+2026-12-07 01:00:14,204 | INFO | Duración inválida | fin de operación
+2026-12-07 01:00:14,204 | ERROR | Impuesto inválido | No se pudo calcular el costo
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/3085204799.py", line 37, in _total
+    impuesto = numero(impuesto, "Impuesto %", 0, 100)
+  File "/tmp/ipykernel_4178/1161352595.py", line 57, in numero
+    raise DatoInvalido(f"{campo}: fuera de rango")
+DatoInvalido: Impuesto %: fuera de rango
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 14, in <lambda>
+    ("Impuesto inválido", lambda: s.crear_reserva("R0", "10001", "S1", 2, asistentes=2, impuesto=200), ErrorCalculo),
+                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 73, in crear_reserva
+    reserva = Reserva(identificador, cliente, servicio, duracion, **parametros)
+  File "/tmp/ipykernel_4178/4224175104.py", line 10, in __init__
+    self.__costo = servicio.calcular_costo(self.__duracion, **parametros)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/3085204799.py", line 61, in calcular_costo
+    return self._total(self.tarifa * horas, impuesto, descuento)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/3085204799.py", line 41, in _total
+    raise ErrorCalculo("No se pudo calcular el costo") from exc
+ErrorCalculo: No se pudo calcular el costo
+2026-12-07 01:00:14,206 | INFO | Impuesto inválido | fin de operación
+2026-12-07 01:00:14,206 | ERROR | Cliente inexistente | ID no registrado: 99999
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 15, in <lambda>
+    ("Cliente inexistente", lambda: s.crear_reserva("R0", "99999", "S1", 2, asistentes=2), NoEncontrado),
+                                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 69, in crear_reserva
+    cliente = self._buscar(self.__clientes, cliente_id)
+  File "/tmp/ipykernel_4178/4224175104.py", line 57, in _buscar
+    raise NoEncontrado(f"ID no registrado: {identificador}")
+NoEncontrado: ID no registrado: 99999
+2026-12-07 01:00:14,207 | INFO | Cliente inexistente | fin de operación
+2026-12-07 01:00:14,207 | INFO | Reserva sala | operación exitosa
+2026-12-07 01:00:14,207 | INFO | Reserva sala | fin de operación
+2026-12-07 01:00:14,207 | INFO | Confirmación sala | operación exitosa
+2026-12-07 01:00:14,207 | INFO | Confirmación sala | fin de operación
+2026-12-07 01:00:14,207 | ERROR | Servicio ocupado | Servicio S1 no disponible
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 18, in <lambda>
+    ("Servicio ocupado", lambda: s.crear_reserva("R2", "10001", "S1", 1, asistentes=2), NoDisponible),
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 72, in crear_reserva
+    raise NoDisponible(f"Servicio {servicio.id} no disponible")
+NoDisponible: Servicio S1 no disponible
+2026-12-07 01:00:14,208 | INFO | Servicio ocupado | fin de operación
+2026-12-07 01:00:14,208 | ERROR | Confirmación repetida | Solo se confirma una reserva pendiente
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 19, in <lambda>
+    ("Confirmación repetida", lambda: s.reserva("R1").confirmar(), EstadoInvalido),
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 22, in confirmar
+    raise EstadoInvalido("Solo se confirma una reserva pendiente")
+EstadoInvalido: Solo se confirma una reserva pendiente
+2026-12-07 01:00:14,209 | INFO | Confirmación repetida | fin de operación
+2026-12-07 01:00:14,209 | INFO | Procesar sala | operación exitosa
+2026-12-07 01:00:14,209 | INFO | Procesar sala | fin de operación
+2026-12-07 01:00:14,209 | ERROR | Cancelar procesada | No se puede cancelar este estado
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 21, in <lambda>
+    ("Cancelar procesada", lambda: s.reserva("R1").cancelar(), EstadoInvalido),
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 28, in cancelar
+    raise EstadoInvalido("No se puede cancelar este estado")
+EstadoInvalido: No se puede cancelar este estado
+2026-12-07 01:00:14,210 | INFO | Cancelar procesada | fin de operación
+2026-12-07 01:00:14,210 | INFO | Reserva equipo | operación exitosa
+2026-12-07 01:00:14,210 | INFO | Reserva equipo | fin de operación
+2026-12-07 01:00:14,210 | ERROR | Procesar pendiente | Primero debe confirmar la reserva
+Traceback (most recent call last):
+  File "/tmp/ipykernel_4178/4224175104.py", line 81, in ejecutar
+    resultado = accion()
+  File "/tmp/ipykernel_4178/3991433960.py", line 23, in <lambda>
+    ("Procesar pendiente", lambda: s.reserva("R2").procesar(), EstadoInvalido),
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/ipykernel_4178/4224175104.py", line 35, in procesar
+    raise EstadoInvalido("Primero debe confirmar la reserva")
+EstadoInvalido: Primero debe confirmar la reserva
+2026-12-07 01:00:14,211 | INFO | Procesar pendiente | fin de operación
+2026-12-07 01:00:14,211 | INFO | Confirmar equipo | operación exitosa
+2026-12-07 01:00:14,211 | INFO | Confirmar equipo | fin de operación
+2026-12-07 01:00:14,211 | INFO | Cancelar equipo | operación exitosa
+2026-12-07 01:00:14,211 | INFO | Cancelar equipo | fin de operación
+2026-12-07 01:00:14,211 | INFO | Reserva asesoría | operación exitosa
+2026-12-07 01:00:14,211 | INFO | Reserva asesoría | fin de operación
+2026-12-07 01:00:14,211 | INFO | Confirmar asesoría | operación exitosa
+2026-12-07 01:00:14,211 | INFO | Confirmar asesoría | fin de operación
+2026-12-07 01:00:14,211 | INFO | Procesar asesoría | operación exitosa
+2026-12-07 01:00:14,211 | INFO | Procesar asesoría | fin de operación
+2026-12-07 01:00:14,211 | INFO | Reutilizar sala liberada | operación exitosa
+2026-12-07 01:00:14,211 | INFO | Reutilizar sala liberada | fin de operación
+2026-12-07 01:00:14,211 | INFO | Cancelar pendiente | operación exitosa
+2026-12-07 01:00:14,211 | INFO | Cancelar pendiente | fin de operación
